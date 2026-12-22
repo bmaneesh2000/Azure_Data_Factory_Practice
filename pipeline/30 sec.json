@@ -1,0 +1,22 @@
+{
+	"name": "30 sec",
+	"properties": {
+		"activities": [
+			{
+				"name": "Wait 30 seconds",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 30
+				}
+			}
+		],
+		"folder": {
+			"name": "practice/trigger practice"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-13T23:12:17Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

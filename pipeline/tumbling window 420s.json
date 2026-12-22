@@ -1,0 +1,22 @@
+{
+	"name": "tumbling window 420s",
+	"properties": {
+		"activities": [
+			{
+				"name": "Wait 420s",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 420
+				}
+			}
+		],
+		"folder": {
+			"name": "practice/trigger practice"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-13T23:18:16Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

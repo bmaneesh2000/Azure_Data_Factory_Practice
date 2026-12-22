@@ -1,0 +1,39 @@
+{
+	"name": "script activity",
+	"properties": {
+		"activities": [
+			{
+				"name": "Script1",
+				"type": "Script",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "AzureSqlDatabase1",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "SELECT [OrderID]\n      ,[CustomerID]\n      ,[OrderDate]\n      ,[ProductID]\n      ,[Quantity]\n      ,[UnitPrice]\n      ,[Status]\n      ,[ShipCountry]\n  FROM [tutsink].[orders]"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			}
+		],
+		"folder": {
+			"name": "practice/script"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-15T08:49:42Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

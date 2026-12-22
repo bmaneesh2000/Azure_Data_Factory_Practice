@@ -1,0 +1,128 @@
+{
+	"name": "dataflow2",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "pracsrc",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DelimitedText3",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "select1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "sort1"
+				},
+				{
+					"name": "surrogateKey1"
+				},
+				{
+					"name": "split1"
+				},
+				{
+					"name": "assert1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          record_id as integer,",
+				"          customer_uuid as string,",
+				"          customer_name as string,",
+				"          email as string,",
+				"          phone as string,",
+				"          age as integer,",
+				"          is_active as boolean,",
+				"          signup_date as string,",
+				"          order_timestamp as string,",
+				"          product_name as string,",
+				"          category as string,",
+				"          quantity as integer,",
+				"          unit_price as decimal(10,0),",
+				"          discount_rate as double,",
+				"          tax_rate as decimal(10,0),",
+				"          order_total as decimal(10,0),",
+				"          currency as string,",
+				"          payment_method as string,",
+				"          order_status as string,",
+				"          sales_channel as string,",
+				"          city as string,",
+				"          state as string,",
+				"          postal_code as integer,",
+				"          latitude as decimal(10,0),",
+				"          longitude as decimal(10,0),",
+				"          delivery_days as decimal(10,0),",
+				"          customer_rating as decimal(10,0),",
+				"          is_gift as boolean,",
+				"          coupon_code as string,",
+				"          tags as string,",
+				"          items_json as string,",
+				"          metadata_json as string,",
+				"          website_url as string,",
+				"          support_notes as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     dateFormats: ['dd/MM/yyyy'],",
+				"     timestampFormats: ['dd/MM/yyyy'],",
+				"     preferredIntegralType: 'integer',",
+				"     preferredFractionalType: 'decimal') ~> source1",
+				"source1 select(mapColumn(",
+				"          record_id,",
+				"          customer_uuid,",
+				"          customer_name,",
+				"          product_name,",
+				"          category,",
+				"          quantity,",
+				"          unit_price,",
+				"          discount_rate,",
+				"          tax_rate,",
+				"          order_total,",
+				"          order_status,",
+				"          city,",
+				"          state",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 filter(lower(order_status) == 'delivered') ~> filter1",
+				"filter1 derive({Gross amount} = unit_price * quantity,",
+				"          {Order value category} = iif(order_total >= 5000, 'High',\r",
+				"    iif(order_total >= 2000, 'Medium', 'Low'))) ~> derivedColumn1",
+				"derivedColumn1 sort(desc(order_total, true)) ~> sort1",
+				"sort1 keyGenerate(output(Order_SK as long),",
+				"     startAt: 1L,",
+				"     stepValue: 1L) ~> surrogateKey1",
+				"surrogateKey1 split(order_total > 5000,",
+				"     disjoint: false) ~> split1@(High, NotHigh)",
+				"split1@High assert(expectTrue(!isNull(record_id), false, 'assert1'),",
+				"     expectTrue(quantity > 0, false, 'assert2'),",
+				"     expectTrue(!isNull(customer_uuid), false, 'assert3')) ~> assert1",
+				"assert1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
+			]
+		}
+	}
+}

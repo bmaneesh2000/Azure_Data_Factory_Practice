@@ -1,0 +1,22 @@
+{
+	"name": "ADFpractice12334",
+	"properties": {
+		"globalParameters": {
+			"env": {
+				"type": "string",
+				"value": "demo"
+			}
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "56b1112b-fe19-4f0a-aa58-e27696a8b4e0",
+		"tenantId": "c398c09f-3d53-43d1-8a62-1e25d743aaa2"
+	}
+}

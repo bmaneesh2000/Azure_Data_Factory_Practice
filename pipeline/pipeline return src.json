@@ -1,0 +1,67 @@
+{
+	"name": "pipeline return src",
+	"properties": {
+		"activities": [
+			{
+				"name": "return vals",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "pipelineReturnValue",
+					"value": [
+						{
+							"key": "str",
+							"value": {
+								"type": "String",
+								"content": "Maneesh"
+							}
+						},
+						{
+							"key": "exp",
+							"value": {
+								"type": "Expression",
+								"content": "@utcNow()"
+							}
+						},
+						{
+							"key": "arr",
+							"value": {
+								"type": "Array",
+								"content": [
+									{
+										"type": "String",
+										"content": "jenani"
+									},
+									{
+										"type": "String",
+										"content": "sjsks"
+									},
+									{
+										"type": "String",
+										"content": "sam"
+									},
+									{
+										"type": "String",
+										"content": "akthar"
+									}
+								]
+							}
+						}
+					],
+					"setSystemVariable": true
+				}
+			}
+		],
+		"folder": {
+			"name": "practice/pipeline return value"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-15T08:13:54Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

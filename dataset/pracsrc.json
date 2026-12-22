@@ -1,0 +1,161 @@
+{
+	"name": "pracsrc",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "azsrc",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "sample_data_types_etl_practice.csv",
+				"fileSystem": "sample"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "record_id",
+				"type": "String"
+			},
+			{
+				"name": "customer_uuid",
+				"type": "String"
+			},
+			{
+				"name": "customer_name",
+				"type": "String"
+			},
+			{
+				"name": "email",
+				"type": "String"
+			},
+			{
+				"name": "phone",
+				"type": "String"
+			},
+			{
+				"name": "age",
+				"type": "String"
+			},
+			{
+				"name": "is_active",
+				"type": "String"
+			},
+			{
+				"name": "signup_date",
+				"type": "String"
+			},
+			{
+				"name": "order_timestamp",
+				"type": "String"
+			},
+			{
+				"name": "product_name",
+				"type": "String"
+			},
+			{
+				"name": "category",
+				"type": "String"
+			},
+			{
+				"name": "quantity",
+				"type": "String"
+			},
+			{
+				"name": "unit_price",
+				"type": "String"
+			},
+			{
+				"name": "discount_rate",
+				"type": "String"
+			},
+			{
+				"name": "tax_rate",
+				"type": "String"
+			},
+			{
+				"name": "order_total",
+				"type": "String"
+			},
+			{
+				"name": "currency",
+				"type": "String"
+			},
+			{
+				"name": "payment_method",
+				"type": "String"
+			},
+			{
+				"name": "order_status",
+				"type": "String"
+			},
+			{
+				"name": "sales_channel",
+				"type": "String"
+			},
+			{
+				"name": "city",
+				"type": "String"
+			},
+			{
+				"name": "state",
+				"type": "String"
+			},
+			{
+				"name": "postal_code",
+				"type": "String"
+			},
+			{
+				"name": "latitude",
+				"type": "String"
+			},
+			{
+				"name": "longitude",
+				"type": "String"
+			},
+			{
+				"name": "delivery_days",
+				"type": "String"
+			},
+			{
+				"name": "customer_rating",
+				"type": "String"
+			},
+			{
+				"name": "is_gift",
+				"type": "String"
+			},
+			{
+				"name": "coupon_code",
+				"type": "String"
+			},
+			{
+				"name": "tags",
+				"type": "String"
+			},
+			{
+				"name": "items_json",
+				"type": "String"
+			},
+			{
+				"name": "metadata_json",
+				"type": "String"
+			},
+			{
+				"name": "website_url",
+				"type": "String"
+			},
+			{
+				"name": "support_notes",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

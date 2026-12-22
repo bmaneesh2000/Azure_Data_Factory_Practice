@@ -1,0 +1,22 @@
+{
+	"name": "storagetrigger",
+	"properties": {
+		"activities": [
+			{
+				"name": "Wait 20 sec",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 20
+				}
+			}
+		],
+		"folder": {
+			"name": "practice/trigger practice"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-13T23:23:24Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

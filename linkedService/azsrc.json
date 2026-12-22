@@ -1,0 +1,11 @@
+{
+	"name": "azsrc",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://str2k.dfs.core.windows.net/"
+		}
+	}
+}

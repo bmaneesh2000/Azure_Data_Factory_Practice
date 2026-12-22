@@ -1,0 +1,26 @@
+{
+	"name": "config_table",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "src_file",
+				"type": "nvarchar"
+			},
+			{
+				"name": "dst_table",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "tutorial009_configuration",
+			"table": "configuration_table"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

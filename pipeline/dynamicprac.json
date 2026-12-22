@@ -1,0 +1,67 @@
+{
+	"name": "dynamicprac",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy data1",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true,
+							"deleteFilesAfterCompletion": false
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "para_src",
+						"type": "DatasetReference",
+						"parameters": {
+							"filename": "file1_source.txt"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "para_sink",
+						"type": "DatasetReference",
+						"parameters": {
+							"filename": {
+								"value": "@concat('file_',utcNow('yyyyMMddTHmmssZ'),'.txt')",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "practice"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-14T17:49:25Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

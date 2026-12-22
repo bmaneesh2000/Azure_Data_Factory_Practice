@@ -1,0 +1,127 @@
+{
+	"name": "email2",
+	"properties": {
+		"activities": [
+			{
+				"name": "email subject",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email sub",
+					"value": {
+						"value": "@{pipeline().parameters.table}-@{pipeline().parameters.status}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "logic app body",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "email subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "email body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "logic app body",
+					"value": {
+						"value": "{\"recipient\":\"@{pipeline().parameters.recipient}\",\"subject\":\"@{variables('email sub')}\",\"body\":\"@{variables('email body')}\"}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "email body",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email body",
+					"value": {
+						"value": "Injection has been completed for @{pipeline().parameters.table} and the status is @{pipeline().parameters.status}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Web1",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "logic app body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://prod-11.centralindia.logic.azure.com:443/workflows/06b4efcc31284756b51637ac328cfeaf/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=76wDFWAZjm34MLNDMYp1MZcWeHFwGoqlSegraPuSWCM",
+					"body": {
+						"value": "@variables('logic app body')",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"table": {
+				"type": "string"
+			},
+			"status": {
+				"type": "string"
+			},
+			"recipient": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"email body": {
+				"type": "String"
+			},
+			"email sub": {
+				"type": "String"
+			},
+			"logic app body": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "practice"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-21T06:54:37Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

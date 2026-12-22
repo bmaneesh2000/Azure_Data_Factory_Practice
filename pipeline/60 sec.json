@@ -1,0 +1,22 @@
+{
+	"name": "60 sec",
+	"properties": {
+		"activities": [
+			{
+				"name": "Wait for 60",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 60
+				}
+			}
+		],
+		"folder": {
+			"name": "practice/trigger practice"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-13T23:12:17Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
